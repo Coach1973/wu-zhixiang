@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伍志翔 Mike Wu｜服務設計・治理設計・ESG轉型</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="伍志翔 Mike Wu｜服務設計・治理設計・ESG轉型">
+    <meta property="og:description" content="伍志翔 Mike Wu，服務設計博士，DreamVok 意集設計與 5% Design Action 共同創辦人，懷世代公益加速器總顧問。用服務設計，讓社會創新走得長遠。">
+    <meta property="og:image" content="https://event.bymyway.com/curated/wu-zhixiang/images/hero.webp">
+<meta name="description" content="伍志翔 Mike Wu，服務設計博士，DreamVok 意集設計與 5% Design Action 共同創辦人，懷世代公益加速器總顧問。用服務設計，讓社會創新走得長遠。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+body{word-break:keep-all;line-break:strict;overflow-wrap:break-word}
+.nw{white-space:nowrap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#16324f;--navy2:#1e4266;--gold:#e8a317;--gold2:#f6c453;--cream:#faf6ee;--paper:#fffdf8;--ink:#22303c;--muted:#4d5d6b;--line:#e3d9c4}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:"Noto Sans TC",sans-serif;font-size:22px;line-height:1.75;color:var(--ink);background:var(--cream)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy2)}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Sans TC",sans-serif;line-height:1.35;color:var(--navy)}
+h2{font-size:42px;margin-bottom:14px}
+h3{font-size:28px;margin-bottom:10px}
+p{margin-bottom:14px}
+section{padding:84px 24px;min-width:0}
+.wrap{max-width:1180px;margin:0 auto;min-width:0}
+.kicker{font-size:20px;font-weight:700;letter-spacing:4px;color:#9a6d00;margin-bottom:12px}
+.lead{font-size:24px;color:var(--muted)}
+/* 表頭 */
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.96);border-bottom:2px solid var(--line)}
+.head-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:14px 24px;min-width:0}
+.brand{font-family:"Noto Serif TC",serif;font-size:28px;font-weight:900;color:var(--navy);text-decoration:none;white-space:nowrap}
+.brand small{font-size:20px;color:#9a6d00;font-weight:700}
+nav{margin-left:auto;display:flex;gap:6px;align-items:center;min-width:0}
+nav a{font-size:20px;font-weight:700;color:var(--navy);text-decoration:none;padding:10px 12px;border-radius:10px;white-space:nowrap}
+nav a:hover{background:#f0e6cf}
+.burger{display:none;background:var(--navy);color:#fff;border:0;border-radius:10px;font-size:20px;font-weight:700;padding:10px 16px;cursor:pointer}
+/* 開場 */
+.hero{position:relative;padding:72px 24px 84px;overflow:hidden;background:linear-gradient(180deg,#fdf9ef 0%,#f7efdc 100%)}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;max-width:1180px;margin:0 auto;min-width:0}
+.hero h1{font-size:64px;line-height:1.2}
+.hero h1 .en{display:block;font-size:30px;font-family:"Noto Sans TC",sans-serif;font-weight:700;color:#9a6d00;letter-spacing:2px;margin-top:10px}
+.hero .tag{font-size:26px;font-weight:700;color:var(--navy2);margin:18px 0 10px}
+.titles{list-style:none;margin:16px 0 24px}
+.titles li{font-size:22px;padding:8px 0 8px 30px;position:relative}
+.titles li::before{content:"";position:absolute;left:0;top:20px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;font-size:20px;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;background:var(--gold);color:#2b1d00}
+.btn.ghost{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+.hero-photo{position:relative;min-width:0}
+.hero-photo .frame{overflow:hidden;border-radius:24px;border:6px solid #fff;box-shadow:0 18px 40px rgba(22,50,79,.25);transform-origin:center top;will-change:transform}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%}
+.hero-photo figcaption{font-size:20px;color:var(--muted);margin-top:12px;text-align:center}
+.badge{position:absolute;right:18px;bottom:64px;background:var(--navy);color:#fff;font-size:20px;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 8px 20px rgba(22,50,79,.35)}
+/* 數字 */
+.stats{background:var(--navy);color:#fff}
+.stats h2{color:#fff}
+.stats .sub{color:#cfe0ef;font-size:22px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px;align-items:start}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:28px 22px;min-width:0}
+.stat .num{font-size:60px;font-weight:900;color:var(--gold2);line-height:1.1}
+.stat .num .unit{font-size:28px}
+.stat p{font-size:20px;color:#eaf1f7;margin:10px 0 0}
+/* 學經歷 */
+.bio-grid{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:start;margin-top:28px}
+.bio-photo img{border-radius:20px;border:5px solid #fff;box-shadow:0 12px 28px rgba(22,50,79,.2)}
+.bio-photo figcaption{font-size:20px;color:var(--muted);margin-top:10px;text-align:center}
+.bio-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.bio-col{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.bio-col h3{font-size:24px;border-bottom:3px solid var(--gold);padding-bottom:8px;margin-bottom:14px}
+.bio-col ul{list-style:none}
+.bio-col li{font-size:20px;padding:9px 0 9px 22px;position:relative;line-height:1.6}
+.bio-col li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;border-radius:50%;background:var(--navy2)}
+.bio-col li b{color:var(--navy)}
+/* 專長 */
+.expertise{background:#fff}
+.exp-big{display:grid;grid-template-columns:1fr 1fr;gap:28px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;align-items:start;margin-top:28px}
+.exp-big img{border-radius:16px}
+.model{margin-top:8px;min-width:0}
+.model-steps{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.model-steps button{font-size:20px;font-weight:700;font-family:"Noto Sans TC",sans-serif;background:#eef2f6;border:2px solid var(--navy2);color:var(--navy);border-radius:999px;padding:10px 18px;cursor:pointer}
+.model-steps button.on{background:var(--navy);color:#fff}
+.model-bar{height:3px;background:#dfe6ec;border-radius:3px;overflow:hidden;margin-bottom:14px}
+.model-bar i{display:block;height:3px;background:var(--gold);width:25%}
+.model-card{background:#f4efe2;border-radius:14px;padding:20px;min-height:170px}
+.model-card h4{font-size:24px;color:var(--navy);margin-bottom:8px}
+.model-card p{font-size:20px;margin:0}
+.exp-small{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px;align-items:start}
+.exp-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.exp-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.exp-card .tx{padding:20px}
+.exp-card h3{font-size:24px}
+.exp-card p{font-size:20px;margin:0}
+.works{margin-top:36px}
+.works h3{font-size:28px}
+.work-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;align-items:start}
+.work{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.work img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}
+.work .tx{padding:22px}
+.work .tx p{font-size:20px}
+.work .src{font-size:20px;color:var(--muted)}
+.work-text{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.work-text h4{font-size:24px;color:var(--navy);margin-bottom:8px}
+.work-text p{font-size:20px}
+.work-text .src{font-size:20px;color:var(--muted)}
+/* 事蹟 */
+.timeline{margin-top:28px;border-left:4px solid var(--gold);padding-left:28px;display:grid;gap:22px}
+.tl-item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.tl-item::before{content:"";position:absolute;left:-38px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+.tl-item .tag{font-size:20px;font-weight:700;color:#9a6d00}
+.tl-item h3{font-size:24px;margin:4px 0 6px}
+.tl-item p{font-size:20px;margin:0}
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.story-grid figure img{border-radius:18px}
+.story-grid figcaption{font-size:20px;color:var(--muted);margin-top:10px}
+.quote{margin-top:28px;background:var(--navy);color:#fff;border-radius:22px;padding:36px;min-width:0}
+.quote blockquote{font-family:"Noto Serif TC",serif;font-size:32px;line-height:1.6}
+.quote cite{display:block;font-size:20px;color:var(--gold2);margin-top:16px;font-style:normal}
+/* 公益 */
+.impact{background:#fff}
+.impact-hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:24px}
+.impact-hero img{border-radius:18px}
+.impact-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;align-items:start}
+.inum{background:var(--navy);color:#fff;border-radius:18px;padding:24px;min-width:0}
+.inum b{display:block;font-size:44px;color:var(--gold2);line-height:1.15}
+.inum span{font-size:20px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;align-items:start}
+.mode-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.mode-card h3{font-size:24px}
+.mode-card p{font-size:20px}
+.mode-card .src{font-size:20px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.chips span{font-size:20px;background:#f0e6cf;border-radius:999px;padding:10px 18px;font-weight:700;color:var(--navy)}
+.mini-timeline{margin-top:28px;display:grid;gap:14px}
+.mini-timeline div{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:12px;padding:18px 22px;font-size:20px}
+.mini-timeline b{color:var(--navy)}
+/* 媒體 */
+.marquee{overflow:hidden;margin:0 0 28px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;gap:0;animation:scroll 18s linear infinite paused}
+.marquee.running .marquee-track{animation-play-state:running}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-size:22px;font-weight:700;color:var(--navy);padding:14px 28px;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.media-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.media-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.media-card.featured .tx{align-self:center}
+.media-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.media-card.featured img{aspect-ratio:auto;height:100%;min-height:280px}
+.media-card .tx{padding:22px}
+.media-card .meta{font-size:20px;font-weight:700;color:#9a6d00}
+.media-card h3{font-size:24px;margin:8px 0}
+.media-card h3 a{color:var(--navy);text-decoration:none}
+.media-card h3 a:hover{text-decoration:underline}
+.media-card p{font-size:20px;margin:0}
+.wordcard{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px;min-height:220px}
+.wordcard .big{font-family:"Noto Serif TC",serif;font-size:44px;font-weight:900;color:var(--gold2)}
+.wordcard .meta{font-size:20px;color:#cfe0ef;margin-top:10px}
+/* 聯絡 */
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}
+.contact .lead{color:#cfe0ef}
+.link-list{list-style:none;margin-top:28px;display:grid;gap:14px;max-width:760px}
+.link-list li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:18px 22px;font-size:20px;min-width:0}
+.link-list a{color:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.link-list a:hover{text-decoration:underline}
+.link-list .lab{display:inline-block;min-width:150px;color:var(--gold2);font-weight:700}
+/* 頁尾 */
+footer{background:#0f2438;color:#fff;padding:40px 24px 48px}
+footer .fin{max-width:1180px;margin:0 auto;font-size:20px;line-height:2}
+footer .fin p{margin:0}
+footer a{color:var(--gold2)}
+/* 進場 */
+.js .rise{clip-path:inset(0 0 100% 0);transform:translateY(28px);transition:clip-path .9s ease,transform .9s ease}
+.js .rise.in{clip-path:inset(0 0 0 0);transform:translateY(0)}
+@media (max-width:960px){
+  .hero-grid,.exp-big,.story-grid,.impact-hero,.media-card.featured{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .bio-grid{grid-template-columns:1fr}
+  .bio-cols{grid-template-columns:1fr}
+  .exp-small{grid-template-columns:repeat(2,1fr)}
+  .work-list{grid-template-columns:1fr}
+  .impact-nums,.mode-grid{grid-template-columns:1fr}
+  .media-grid{grid-template-columns:1fr}
+  h2{font-size:34px}
+  .hero h1{font-size:48px}
+}
+@media (max-width:860px){
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;align-items:flex-start;padding:12px 24px 20px;border-bottom:2px solid var(--line)}
+  nav.open{display:flex}
+  nav a{width:100%;padding:12px}
+  .burger{display:block;margin-left:auto}
+}
+@media (max-width:560px){
+  body{word-break:normal;overflow-wrap:anywhere}
+  section{padding:56px 18px}
+  body{font-size:20px}
+  .hero h1{font-size:40px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat .num{font-size:44px}
+  .exp-small{grid-template-columns:1fr}
+  .quote blockquote{font-size:26px}
+  .badge{bottom:56px;font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <a class="brand" id="brandTop" href="#"><span class="nw">伍志翔</span> <small>Mike Wu</small></a>
+    <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false">選單 ☰</button>
+    <nav id="mainNav" aria-label="主要選單">
+      <a href="#bio">學經歷</a>
+      <a href="#expertise">專長</a>
+      <a href="#story">事蹟</a>
+      <a href="#impact">公益足跡</a>
+      <a href="#media">媒體牆</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="rise">
+      <p class="kicker">服務設計・治理設計・ESG轉型</p>
+      <h1><span class="nw">伍志翔</span><span class="en">Mike Wu</span></h1>
+      <p class="tag">用服務設計，讓社會創新走得長遠。</p>
+      <ul class="titles">
+        <li>懷世代<span class="nw">公益加速器總顧問</span></li>
+        <li><span class="nw">5% Design Action</span><span class="nw">社會設計平台</span><span class="nw">共同創辦人</span>暨總監</li>
+        <li><span class="nw">DreamVok 意集設計</span>共同創辦人暨總監</li>
+        <li><span class="nw">亞太服務設計協會</span><span class="nw">常務理事</span></li>
+      </ul>
+      <p class="lead">他相信社會創新不只需要設計思考，更需要實際設計行動。從加油站到校園，從地方創生到高齡照護，他陪一個個小組織把熱情變成可以長久運作的方法。</p>
+      <div class="hero-btns">
+        <a class="btn" href="#story">看他的故事</a>
+        <a class="btn ghost" href="#contact">聯絡伍志翔</a>
+      </div>
+    </div>
+    <figure class="hero-photo rise">
+      <div class="frame"><img src="images/hero.webp" alt="伍志翔戶外半身肖像，短黑髮、戴眼鏡、穿藍色粗花呢西裝" width="1000" height="1000"></div>
+      <div class="badge">服務設計博士</div>
+      <figcaption>伍志翔，國立臺灣科技大學設計系博士</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" id="numbers">
+  <div class="wrap rise">
+    <p class="kicker">重點數字</p>
+    <h2>設計行動，留下可以數的改變</h2>
+    <p class="sub">以下四個數字，來自公開報導與他本人的分享。</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="num"><span class="count" data-target="7000">7,000</span><span class="unit">+</span></div><p>位設計師與專業人士，投入 <span class="nw">5% Design Action</span> 的社會設計行動</p></div>
+      <div class="stat"><div class="num"><span class="count" data-target="34">34</span><span class="unit">+</span></div><p>組地方創生團隊，在凱基地方創生行動家+獲得陪伴</p></div>
+      <div class="stat"><div class="num"><span class="count" data-target="1000">1,000</span><span class="unit"> 萬元+</span></div><p>商業效益，地方創生團隊與凱基集團合作累積而成</p></div>
+      <div class="stat"><div class="num"><span class="count" data-target="300">300</span><span class="unit"> 萬元</span></div><p>轉型基金，每組獲選團隊在<span class="nw">懷世代公益加速器</span>可獲得 2 年支持</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bio">
+  <div class="wrap rise">
+    <p class="kicker">學經歷</p>
+    <h2>工程出身的設計人</h2>
+    <p class="lead">從工程師、建築設計師到工研院，再到服務設計博士，他走的是一條把想法做成真實服務的路。</p>
+    <div class="bio-grid">
+      <figure class="bio-photo">
+        <img src="images/mike-young.webp" alt="伍志翔肖像" width="320" height="320" loading="lazy">
+        <figcaption>伍志翔</figcaption>
+      </figure>
+      <div class="bio-cols">
+        <div class="bio-col">
+          <h3>現職</h3>
+          <ul>
+            <li><b>DreamVok 意集設計</b><span class="nw">共同創辦人暨總監</span></li>
+            <li><b>5% Design Action 社會設計平台</b><span class="nw">共同創辦人暨總監</span></li>
+            <li><b>懷世代</b><span class="nw">公益加速器總顧問</span></li>
+            <li><b>亞太服務設計協會</b><span class="nw">常務理事</span></li>
+          </ul>
+        </div>
+        <div class="bio-col">
+          <h3>學歷</h3>
+          <ul>
+            <li><b>國立臺灣科技大學</b>設計系博士</li>
+            <li>研究與教學聚焦服務設計、治理設計與社會創新</li>
+          </ul>
+        </div>
+        <div class="bio-col">
+          <h3>經歷</h3>
+          <ul>
+            <li><b>和碩</b>資深工程師</li>
+            <li><b>何慶祥</b><span class="nw">建築事務所設計師</span></li>
+            <li><b>工研院</b>創新整合部副理</li>
+            <li><b>經濟部科技美學設計加值計畫</b>分項主持人</li>
+            <li><b>台科大工商業設計系</b>專業級講師</li>
+            <li><b>雲林科技大學</b><span class="nw">創意生活設計系</span><span class="nw">業界講師</span></li>
+            <li><b>台北市公訓處</b><span class="nw">講座教授</span>（2019-2021）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="expertise" id="expertise">
+  <div class="wrap rise">
+    <p class="kicker">專長</p>
+    <h2>四種本事，一條方法</h2>
+    <p class="lead">他的工作圍繞一個核心：先看見人的真實處境，再把改變設計成可以落地的服務。</p>
+    <div class="exp-big">
+      <div class="mimg"><img src="images/IMG-001.webp" alt="伍志翔站在金色旅程線起點，旅程經過四扇發光的門，通往市集、學校與社區" width="1000" height="563" loading="lazy"></div>
+      <div class="model" id="model4d">
+        <h3>服務設計 4D</h3>
+        <p>從探索到落實，四個步驟走完一趟完整的服務旅程。點一點，看每一步在做什麼。</p>
+        <div class="model-steps" role="tablist" aria-label="服務設計四步驟">
+          <button class="on" data-step="0" role="tab">探索 Discover</button>
+          <button data-step="1" role="tab">定義 Define</button>
+          <button data-step="2" role="tab">發展 Develop</button>
+          <button data-step="3" role="tab">落實 Deliver</button>
+        </div>
+        <div class="model-bar"><i id="modelBar"></i></div>
+        <div class="model-card" id="modelCard">
+          <h4>探索 Discover</h4>
+          <p>走進使用者的生活現場，看見真實的需求與困境，而不是坐在會議室裡猜。</p>
+        </div>
+      </div>
+    </div>
+    <div class="exp-small">
+      <article class="exp-card">
+        <img src="images/IMG-002.webp" alt="三個人圍著圓桌，一起看一張治理架構圖，桌上有茶壺與眼鏡" width="1000" height="750" loading="lazy">
+        <div class="tx"><h3>治理設計</h3><p>陪組織把使命、財務與團隊接起來，讓好的治理變成<span class="nw">日常運作，</span>而不是牆上的口號。</p></div>
+      </article>
+      <article class="exp-card">
+        <img src="images/IMG-003.webp" alt="校園與小工廠長滿綠色植物，師生在菜園裡一起種菜，屋頂有太陽能板" width="1000" height="750" loading="lazy">
+        <div class="tx"><h3>ESG 轉型</h3><p>把永續策略轉譯成<span class="nw">可以做的事：</span>服務、產品與教育方案，一步一步長出來。</p></div>
+      </article>
+      <article class="exp-card">
+        <img src="images/IMG-004.webp" alt="共創工作坊裡，許多隻手把便利貼貼上旅程圖，桌上有茶杯與畫筆" width="1000" height="667" loading="lazy">
+        <div class="tx"><h3>共創工作坊</h3><p>策略工作坊<span class="nw">與一對一診斷，</span>陪團隊釐清營運盲點，畫出自己的轉型藍圖。失智症照護服務設計工作坊，就是這樣長出來的。</p></div>
+      </article>
+      <article class="exp-card">
+        <img src="images/IMG-005.webp" alt="黃昏的漁港小鎮，市集攤位與漁船燈光相映，梯田在山坡上層層展開" width="1000" height="667" loading="lazy">
+        <div class="tx"><h3>社會創新</h3><p>地方創生、高齡、教育、環境，用設計把地方的人、產業與議題接起來。</p></div>
+      </article>
+    </div>
+    <div class="works">
+      <h3>代表作品</h3>
+      <div class="work-list">
+        <article class="work">
+          <img src="images/sunshine.webp" alt="伍志翔在陽光加油站現場，穿藍色粗花呢西裝，右手伸出介紹加油站服務" width="831" height="554" loading="lazy">
+          <div class="tx">
+            <h4>陽光加油站</h4>
+            <p>DreamVok 與陽光團隊合作，讓加油站從加油的地方，變成一座有溫度、有童趣的社區服務空間。2022 年變身完成，超 Q 泵島與童趣藝術牆成為台北最亮眼的一站。</p>
+            <p class="src">來源：倡議家，2024-01-12</p>
+          </div>
+        </article>
+        <div>
+          <article class="work-text" style="margin-bottom:20px">
+            <h4>友善服務鈴</h4>
+            <p>40 位跨領域設計師、6 個福利單位、3 間餐廳一起合作，為行動不便的朋友設計一顆服務鈴，讓他們在餐廳裡可以輕鬆被聽見、被服務。</p>
+            <p class="src">來源：元氣網</p>
+          </article>
+          <article class="work-text">
+            <h4>高齡健康飲食創新服務設計</h4>
+            <p>衛福部國民健康署的計畫，把營養與照護變成高齡者真正用得上的飲食服務，在台大公衛學院與大家分享做法。</p>
+            <p class="src">來源：台大公衛講座，2023-05-10</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap rise">
+    <p class="kicker">生活事蹟</p>
+    <h2>從工程師，到陪小組織長大的設計人</h2>
+    <div class="story-grid">
+      <div class="timeline">
+        <div class="tl-item"><p class="tag">職涯起點</p><h3>和碩資深工程師</h3><p>參與產品研發與量產，學會把想法做成可以用的東西。</p></div>
+        <div class="tl-item"><p class="tag">空間設計</p><h3>何慶祥建築事務所設計師</h3><p>從空間出發，理解人怎麼使用一個地方，設計從此有了尺度感。</p></div>
+        <div class="tl-item"><p class="tag">產業創新</p><h3>工研院創新整合部副理</h3><p>推動軟硬整合，並擔任經濟部科技美學設計加值計畫分項主持人。</p></div>
+        <div class="tl-item"><p class="tag">學術深耕</p><h3>台科大設計系博士</h3><p>服務設計與社會創新，成為研究與工作的主軸。</p></div>
+        <div class="tl-item"><p class="tag">共同創辦</p><h3>DreamVok 與 5% Design Action</h3><p>邀請設計師與專業人士，把 5% 的時間投入社會設計，議題橫跨教育、健康、環境、經濟、工作與高齡。</p></div>
+        <div class="tl-item"><p class="tag">2018 年</p><h3>高年級設計師</h3><p>邀請熟齡人士一起做設計，長輩不再只是被服務的對象，而是設計的夥伴。</p></div>
+        <div class="tl-item"><p class="tag">2021 年</p><h3>南方澳鯖魚設計行動</h3><p>與宜蘭在地夥伴合作，用設計為南方澳的鯖魚產業與小鎮生活找出新可能。</p></div>
+      </div>
+      <figure>
+        <img src="images/IMG-006.webp" alt="伍志翔與兩位銀髮長輩在設計工作室一起畫草圖，桌上有茶壺與色筆" width="1000" height="750" loading="lazy">
+        <figcaption>高年級設計師：長輩一起做設計</figcaption>
+      </figure>
+    </div>
+    <div class="quote">
+      <blockquote>「小型的社會創新組織要能穩健，就必須具備能帶來健康營收的商業模型。」</blockquote>
+      <cite>——懷世代總顧問伍志翔，TVBS ESG，2026-06-25</cite>
+      <blockquote style="margin-top:20px">「社會創新不只需要設計思考，更需要實際設計行動。」</blockquote>
+      <cite>——5% Design Action 理念</cite>
+    </div>
+  </div>
+</section>
+
+<section class="impact" id="impact">
+  <div class="wrap rise">
+    <p class="kicker">公益足跡</p>
+    <h2>陪小組織走過最關鍵的一哩路</h2>
+    <div class="impact-hero">
+      <div class="mimg"><img src="images/IMG-007.webp" alt="社區花園裡，小樹苗一路長成大樹，志工們在澆水照顧，黃色對話框形狀的太陽在天空發光" width="1000" height="563" loading="lazy"></div>
+      <div>
+        <h3>懷世代公益加速器</h3>
+        <p>仁愛頤養社會福利基金會發起的公益加速器，專注陪伴小微社福與社創組織。伍志翔擔任總顧問，與 5% Design Action 的顧問團一起進場，陪團隊把轉型藍圖畫出來。</p>
+        <p>懷世代執行長陳炳甫曾形容，小組織就像仙女棒，燃燒熱情、照亮陰暗，卻也很快消耗殆盡。加速器要做的，就是陪他們轉型成可以持續發光的明燈。</p>
+      </div>
+    </div>
+    <div class="impact-nums">
+      <div class="inum"><b>2 年 300 萬元</b><span>轉型基金，每組獲選團隊</span></div>
+      <div class="inum"><b>10 組</b><span>第六屆初選團隊，接受一對一診斷</span></div>
+      <div class="inum"><b>34+ 組</b><span>地方創生團隊，在凱基行動家+獲得陪伴</span></div>
+    </div>
+    <div class="mode-grid">
+      <article class="mode-card">
+        <h3>一對一診斷</h3>
+        <p>第六屆初選階段，顧問團提前進場，與 10 組團隊一對一對談，找出營運盲點，規劃可行的轉型藍圖。</p>
+        <p class="src">來源：經濟日報，2025-06-30</p>
+      </article>
+      <article class="mode-card">
+        <h3>轉型基金</h3>
+        <p>每組獲選團隊獲得 2 年 300 萬元轉型基金，加上兩場工作坊的專業課程與<span class="nw">顧問診斷，</span>一路陪到計畫試行。</p>
+        <p class="src">來源：經濟日報，2025-06-30</p>
+      </article>
+      <article class="mode-card">
+        <h3>資源對接</h3>
+        <p>凱基地方創生行動家+陪伴超過 34 組團隊，上萬小時企業專業志工時數，100% 團隊與凱基集團產生直接商業合作，累積超過 1,000 萬元商業效益。</p>
+        <p class="src">來源：伍志翔 Medium，2024-2025</p>
+      </article>
+    </div>
+    <h3 style="margin-top:36px">陪伴的團隊</h3>
+    <p>懷世代加速器陪伴的團隊，橫跨教育、環境、長照與弱勢關懷。</p>
+    <div class="chips">
+      <span>銀色大門</span><span>青藝盟</span><span>創照學校</span><span>LFT 臺灣領導未來協會</span><span>大人物合作社</span><span>Skills for U</span><span>Lead for Taiwan</span>
+    </div>
+    <div class="mini-timeline">
+      <div><b>2021 年</b>　懷世代的前身，仁愛頤養社會福利基金會青年公益計畫，資助大學生展開社會公益行動。</div>
+      <div><b>2024-2025 年</b>　凱基地方創生行動家+，陪伴超過 34 組地方創生團隊。</div>
+      <div><b>2025-06-30</b>　第六屆懷世代公益加速器，10 組初選團隊進入培力加速期。</div>
+    </div>
+    <div style="margin-top:28px">
+      <img src="images/IMG-008.webp" alt="社區廚房裡，志工們在打包熱騰騰的便當，門口停著一輛送餐腳踏車，窗邊有向日葵" width="1000" height="750" loading="lazy" style="border-radius:18px">
+      <p style="font-size:20px;color:var(--muted);margin-top:10px">高齡友善，從一頓熱飯開始：送餐、服務鈴與健康飲食，都是設計可以做的事。</p>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap rise">
+    <p class="kicker">媒體牆</p>
+    <h2>媒體怎麼寫他</h2>
+    <div class="marquee" id="mediaMarquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>TVBS ESG</span><span>經濟日報</span><span>倡議家</span><span>Medium</span><span>治理設計實驗室</span><span>台大公衛</span><span>TVBS ESG</span><span>經濟日報</span><span>倡議家</span><span>Medium</span><span>治理設計實驗室</span><span>台大公衛</span>
+      </div>
+    </div>
+    <div class="media-grid">
+      <article class="media-card featured">
+        <div class="mimg"><img src="images/media-tvbs.webp" alt="懷世代公益加速器成員與顧問老師們的大合照，前排舉著懷世代與 5% Design Action 的牌子" width="1000" height="750" loading="lazy"></div>
+        <div class="tx">
+          <p class="meta">TVBS ESG・2026-06-25</p>
+          <h3><a href="https://esg.tvbs.com.tw/view/trend/1584" target="_blank" rel="noopener">小型公益組織如何活下去？懷世代公益加速器陪組織把熱情走成長久改變</a></h3>
+          <p>懷世代總顧問伍志翔談小組織的穩健之道：熱情要走得長久，必須有健康的商業模型。</p>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="wordcard">
+          <div class="big">經濟日報</div>
+          <div class="meta">2025-06-30・ESG 商情</div>
+        </div>
+        <div class="tx">
+          <h3><a href="https://money.udn.com/money/story/6722/8839717" target="_blank" rel="noopener">第六屆懷世代公益加速器 助小微組織翻轉升級</a></h3>
+          <p>5% Design Action 帶領顧問團隊提前進場，與 10 組團隊一對一對談，協助規劃轉型藍圖。</p>
+        </div>
+      </article>
+      <article class="media-card">
+        <div class="wordcard">
+          <div class="big">經濟日報</div>
+          <div class="meta">2025-08-18・ESG 商情</div>
+        </div>
+        <div class="tx">
+          <h3><a href="https://money.udn.com/money/story/6722/8946249" target="_blank" rel="noopener">校園不只是教室更是行動場！百位教育領導者共譜永續治理藍圖</a></h3>
+          <p>5% Design Action 總監伍志翔開場：「永續教育不能只談 KPI，更要能定義影響力。」</p>
+        </div>
+      </article>
+      <article class="media-card">
+        <img src="images/media-ubrand.webp" alt="陽光加油站外觀，白色加油島與陽光標誌，傍晚燈光亮起" width="1000" height="667" loading="lazy">
+        <div class="tx">
+          <p class="meta">倡議家・2024-01-12</p>
+          <h3><a href="https://ubrand.udn.com/ubrand/story/123654/7701724" target="_blank" rel="noopener">超 Q 泵島、童趣藝術牆！來台北最「shine」加油站體驗暖心服務</a></h3>
+          <p>DreamVok 與陽光團隊合作的加油站變身，伍志翔接受訪問，談服務設計如何走進日常生活。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap rise">
+    <p class="kicker">聯絡與連結</p>
+    <h2>想找伍志翔聊聊嗎</h2>
+    <p class="lead">合作、演講、顧問與社會設計行動，歡迎直接聯絡他。</p>
+    <ul class="link-list">
+      <li><span class="lab">電子信箱</span><a id="emailLink" href="#">載入中</a></li>
+      <li><span class="lab">Medium 專欄</span><a href="https://medium.com/@Mike_Wu" target="_blank" rel="noopener">medium.com/@Mike_Wu</a></li>
+      <li><span class="lab">治理設計實驗室</span><a href="https://esg-experience-design.com/" target="_blank" rel="noopener">esg-experience-design.com</a></li>
+      <li><span class="lab">DreamVok 意集設計</span><a href="https://dreamvok.com/about/" target="_blank" rel="noopener">dreamvok.com/about/</a></li>
+      <li><span class="lab">5% 地球解方</span><a href="https://cms.earthsolutions-action.com/about" target="_blank" rel="noopener">cms.earthsolutions-action.com/about</a></li>
+      <li><span class="lab">懷世代</span><a href="https://young999.tw/" target="_blank" rel="noopener">young999.tw</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="fin">
+    <p>本網頁由 MUSE AI 製作</p>
+    <p>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></p>
+    <p>友善連結 <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">榮樹下</a></p>
+    <p><a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a></p>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+/* 表頭名字點了回最上面 */
+(function () {
+  var b = document.getElementById('brandTop');
+  if (!b) return;
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(function () { if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: 'instant' }); }, 700);
+  });
+})();
+/* 漢堡選單 */
+(function () {
+  var btn = document.getElementById('burger'), nav = document.getElementById('mainNav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+  });
+})();
+/* 文字升起（⑪）：先把已在畫面內的直接顯示，其餘等捲動 */
+(function () {
+  var els = document.querySelectorAll('.rise');
+  function inView(el) { var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
+  els.forEach(function (el) { if (inView(el)) el.classList.add('in'); });
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { if (!el.classList.contains('in')) io.observe(el); });
+})();
+/* 捲動縮框開場（⑧） */
+(function () {
+  var frame = document.querySelector('.hero-photo .frame');
+  if (!frame) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 1.55)));
+    var s = 1 - p * 0.06;
+    frame.style.transform = 'scale(' + s.toFixed(3) + ')';
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+})();
+/* 滾輪數字（⑨）：HTML 已寫最終值，捲到才從 0 數上去 */
+(function () {
+  var els = document.querySelectorAll('.count');
+  if (!els.length) return;
+  function fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function animate(el) {
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    if (!target) return;
+    var start = null, dur = 1200;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = fmt(target);
+    }
+    requestAnimationFrame(step);
+  }
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { animate(en.target); io.unobserve(en.target); } });
+  }, { threshold: 0.4 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+/* 跑馬燈（⑩）：捲到才開始跑 */
+(function () {
+  var m = document.getElementById('mediaMarquee');
+  if (!m) return;
+  if (!('IntersectionObserver' in window)) { m.classList.add('running'); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { m.classList.add('running'); io.disconnect(); } });
+  }, { threshold: 0.2 });
+  io.observe(m);
+})();
+/* 會自己轉的模型圖（⑱）：服務設計 4D，每 4 秒換一步 */
+(function () {
+  var steps = [
+    { t: '探索 Discover', p: '走進使用者的生活現場，看見真實的需求與困境，而不是坐在會議室裡猜。' },
+    { t: '定義 Define', p: '把觀察整理成清楚的問題：我們到底要為誰、解決什麼、做到什麼程度。' },
+    { t: '發展 Develop', p: '和使用者一起發想、做原型、快速測試，把想法變成摸得到的服務。' },
+    { t: '落實 Deliver', p: '把服務交到現場，陪團隊跑起來，並且持續修正，讓改變留下來。' }
+  ];
+  var box = document.getElementById('model4d');
+  if (!box) return;
+  var btns = box.querySelectorAll('.model-steps button');
+  var card = document.getElementById('modelCard');
+  var bar = document.getElementById('modelBar');
+  var cur = 0, timer = null;
+  function show(i) {
+    cur = i;
+    btns.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    card.innerHTML = '<h4>' + steps[i].t + '</h4><p>' + steps[i].p + '</p>';
+    bar.style.width = ((i + 1) / steps.length * 100) + '%';
+  }
+  function auto() { timer = setInterval(function () { show((cur + 1) % steps.length); }, 4000); }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      clearInterval(timer);
+      show(parseInt(b.getAttribute('data-step'), 10));
+      auto();
+    });
+  });
+  box.addEventListener('mouseenter', function () { clearInterval(timer); });
+  box.addEventListener('mouseleave', function () { clearInterval(timer); auto(); });
+  auto();
+})();
+/* 頁首細線動畫（⑳）：星點連線 */
+(function () {
+  var cv = document.getElementById('stars');
+  if (!cv || !cv.getContext) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = cv.getContext('2d'), dots = [], W = 0, H = 0, raf = null, visible = false;
+  function resize() {
+    var r = cv.parentElement.getBoundingClientRect();
+    W = cv.width = r.width; H = cv.height = r.height;
+    dots = [];
+    for (var i = 0; i < 46; i++) dots.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 });
+  }
+  function draw() {
+    if (!visible) { raf = null; return; }
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+      ctx.beginPath(); ctx.arc(d.x, d.y, 2.2, 0, Math.PI * 2); ctx.fillStyle = 'rgba(232,163,23,.9)'; ctx.fill();
+      for (var j = i + 1; j < dots.length; j++) {
+        var e = dots[j], dx = d.x - e.x, dy = d.y - e.y, dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(e.x, e.y);
+          ctx.strokeStyle = 'rgba(30,66,102,' + (0.35 * (1 - dist / 150)).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        visible = en.isIntersecting;
+        if (visible && !raf) raf = requestAnimationFrame(draw);
+      });
+    }, { threshold: 0 }).observe(cv.parentElement);
+  } else { visible = true; raf = requestAnimationFrame(draw); }
+})();
+/* 電子信箱用程式組合寫出 */
+(function () {
+  var a = document.getElementById('emailLink');
+  if (!a) return;
+  var u = 'mikewu', d = 'dreamvok.com';
+  a.textContent = u + '@' + d;
+  a.href = 'mailto:' + u + '@' + d;
+})();
+</script>
+<script>
+(function () {
+  var PAT = /(?:全球|全台|全國|亞洲|亞太)?第\s?\d+\s?(?:名|屆|期|位|次|梯)|(?:\d+\s?(?:金|銀|銅|佳作|優選|入選)\s?){2,}|\d[\d,.]*\s?(?:年代|年|月|日|位|名|家|張|間|屆|號|歲|萬|億|元|分鐘|小時|天|週|%|％|公里|公尺|個|項|場|次|人|件|本|部|座|所|期|堂|梯|席|樓|段|巷|弄)|[（(][^（）()]{1,12}[）)]|《[^《》]{1,16}》|「[^「」]{1,10}」|[A-Za-z][A-Za-z0-9.&'’\-]*(?:\s[A-Za-z0-9][A-Za-z0-9.&'’\-]*){0,3}/g;
+  var SKIP = 'script,style,noscript,textarea,input,select,code,pre,.nw,[data-no-nw]';
+  function wrapText(node) {
+    var t = node.nodeValue; PAT.lastIndex = 0; if (!PAT.test(t)) return; PAT.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = PAT.exec(t))) {
+      if (m[0].length < 2) continue;
+      f.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('span'); s.className = 'nw'; s.textContent = m[0]; f.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    f.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(f, node);
+  }
+  var root = document.querySelector('main') || document.body, list = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.trim() && !n.parentElement.closest(SKIP)) list.push(n);
+  list.forEach(wrapText);
+  root.querySelectorAll('p,li,h1,h2,h3,h4,figcaption,dd,blockquote').forEach(function (el) {
+    if (el.closest(SKIP) || el.textContent.trim().length < 10) return;
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), lastNode = null, x;
+    while ((x = tw.nextNode())) if (x.nodeValue.trim() && !x.parentElement.closest('.nw')) lastNode = x;
+    if (!lastNode) return;
+    var v = lastNode.nodeValue.replace(/\s+$/, ''), k = /[，。、；：！？」』）]$/.test(v) ? 5 : 4;
+    if (v.length <= k) return;
+    var s = document.createElement('span'); s.className = 'nw'; s.textContent = v.slice(-k);
+    lastNode.nodeValue = v.slice(0, -k); lastNode.parentNode.insertBefore(s, lastNode.nextSibling);
+  });
+})();
+</script>
+</body>
+</html>
